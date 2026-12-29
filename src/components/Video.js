@@ -3,6 +3,8 @@ import Peer from 'simple-peer';
 import { db , auth} from "../firebase"; // Ensure correct Firebase config
 import { collection, doc, onSnapshot, setDoc, updateDoc } from "firebase/firestore";
 
+const WHATSAPP_VIDEO_URL = "https://call.whatsapp.com/video/q3Eiuh47DxiTmnb1oH2jpu";
+
 const VideoCall = () => {
   const [isCallStarted, setIsCallStarted] = useState(false);
   const [isReceivingCall, setIsReceivingCall] = useState(false);
@@ -129,29 +131,13 @@ const VideoCall = () => {
   
     const { senderId, data } = incomingOffer;
   
-    // const newPeer = new Peer({
-    //   initiator: false,
-    //   stream: myStreamRef.current?.srcObject,
-    //   trickle: false,
-    //   config: {
-    //     iceServers: [
-    //       { urls: ['stun:stun.l.google.com:19302', 'stun:global.stun.twilio.com:3478'] },
-    //     ],
-    //   },
-    // });
-  
-    // setUpPeerListeners(newPeer, senderId);
-    // setPeer(newPeer);
-  
-    // newPeer.signal(data); // Signal the stored offer
-  
     setIsReceivingCall(false); // Clear the receiving state
     setIncomingOffer(null); // Clear the stored offer
     setIsCallStarted(true); // Mark call as started
   };
 
   return (
-    <div>
+    <div marginleft="10px" style={{ padding: '10px', textAlign: 'center' }}>
       <h1>Video Call</h1>
       <p>Your Video ID: {myId.current}</p>
       <video ref={myStreamRef} autoPlay playsInline muted style={{ width: '45%', marginRight: '5px' }} />
@@ -167,24 +153,47 @@ const VideoCall = () => {
       {!isCallStarted && (
         <div style={{ marginTop: '20px' }}>
           <button className='btn' onClick={startStream}>Start Stream</button>
-         {isStreamStarted && <> <input
-            type="text"
-            placeholder="Enter Peer ID"
-            value={otherPeerId}
-            onChange={(e) => setOtherPeerId(e.target.value.toLowerCase())}
-            style={{
-              marginLeft: '10px',
-              marginRight: '10px',
-              maxWidth: '40%',
-              height: '30px',
-              borderRadius: '6px',
-              border: '1px solid green',
-            }}
-          />
-          <button className='btn' onClick={handleStartCall}>Start Call</button>
-          </>}
+          {isStreamStarted && (
+            <>
+              <input
+                type="text"
+                placeholder="Enter Peer ID"
+                value={otherPeerId}
+                onChange={(e) => setOtherPeerId(e.target.value.toLowerCase())}
+                style={{
+                  marginLeft: '10px',
+                  marginRight: '10px',
+                  maxWidth: '40%',
+                  height: '30px',
+                  borderRadius: '6px',
+                  border: '1px solid green',
+                }}
+              />
+              <button className='btn' onClick={handleStartCall}>Start Call</button>
+            </>
+          )}
         </div>
       )}
+
+      {/* WhatsApp Video Call Option */}
+      <div style={{ marginTop: '15px' }}>
+        <a
+          href={WHATSAPP_VIDEO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn"
+          style={{
+            display: 'inline-block',
+            backgroundColor: '#25D366',
+            color: '#fff',
+            textDecoration: 'none',
+            padding: '8px 16px',
+            borderRadius: '6px',
+          }}
+        >
+          Call with WhatsApp Video
+        </a>
+      </div>
 
       {isReceivingCall && (
         <div style={{ marginTop: '20px' }}>

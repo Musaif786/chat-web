@@ -630,7 +630,8 @@ color: black;
   background: rgb(122, 120, 120);
   border-radius: 0% 15px 20px 15px; 
   margin-left:10px ;
-   border: 1px solid rgb(183, 183, 185)
+   border: 1px solid rgb(183, 183, 185);
+   /* background-color: red */
   
 }
 
