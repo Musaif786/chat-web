@@ -291,6 +291,14 @@ color: black;
   justify-content: center;
   align-items: center;
 }
+.message_form .phone_typing_indi{
+  display: none;
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  font-size: 14px;
+  color: var(--color-3);
+}
 .message_form input {
   width: 40vw;
   margin: 0px 10px 10px;
@@ -325,16 +333,19 @@ color: black;
   display: inline-block;
   max-width: 50%;
   text-align: left;
+  /* background-color: red; */
   /* border-radius: 0px 15px 20px 15px; */
 }
 .message_wrapper small {
   display: inline-block;
   margin-top: 15px;
   opacity: 0.8;
+  
 
 }
 .message_wrapper.own {
   text-align: right;
+  
   
 }
 .me {
@@ -344,12 +355,14 @@ color: black;
   border-radius: 15px 1px 15px 20px; 
   border: none;
   
+  
 }
 .friend {
   background: rgb(122, 120, 120);
   /* background-color: blue; */
   border-radius: 0px 15px 20px 15px; 
    /* background-color: red; */
+  
   
 }
 .message_wrapper .username{
@@ -458,6 +471,15 @@ color: black;
   .message_wrapper p {
     max-width: 75%;
   }
+
+  .message_form .phone_typing_indi{
+  display: block;
+  position: absolute;
+  top: -40px;
+  left: 12px;
+  font-size: 12px;
+  color: var(--color-4);
+}
 }
 
 @media screen and (max-width: 576px) {
@@ -538,11 +560,18 @@ color: black;
   .sm_screen {
     display: inline-block;
   }
+  .message_form {
+    /* background-color: red; */
+    bottom: 2px;
+    left: 0%;
+    width: 100%;
+    padding: 0px 5px;
+  }
   .home_container.openbar .message_form input{
     width: 70vw;
   } 
   .message_form input {
-    width: 45vw;
+    width: 42vw;
     margin: 0px 10px;
   }
   .message_form .btn {
@@ -551,6 +580,14 @@ color: black;
     font-size: 14px;
   }
   
+   .message_form .phone_typing_indi{
+  display: block;
+  position: absolute;
+  top: -40px;
+  left: 12px;
+  font-size: 12px;
+  color: var(--color-4);
+}
   
   .message_wrapper p {
     max-width: 75%;
