@@ -55,7 +55,7 @@ const Message = ({ msg, user1, id, msgsid, chat ,text,setText}) => {
         );
 
         await deleteDoc(messageRef); // Deletes the document
-        toast("Message deleted successfully");
+        toast("Message deleted successfully", { autoClose: 300 });
       }
     } catch (err) {
       console.error("Error deleting message: ", err.message);
@@ -74,7 +74,7 @@ const Message = ({ msg, user1, id, msgsid, chat ,text,setText}) => {
         // Update the message document to include the reply
         await updateDoc(messageRef, { reply: text, createdAt: Timestamp.fromDate(new Date()) });
 
-        toast("Reply added successfully");
+        toast("Reply added successfully", { autoClose: 300 });
         setText('')
       }
     } catch (err) {
