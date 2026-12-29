@@ -55,7 +55,7 @@ const Message = ({ msg, user1, id, msgsid, chat ,text,setText}) => {
         );
 
         await deleteDoc(messageRef); // Deletes the document
-        toast("Message deleted successfully",{autoClose: 300});
+        toast("Message deleted successfully", { autoClose: 300 });
       }
     } catch (err) {
       console.error("Error deleting message: ", err.message);
@@ -74,39 +74,20 @@ const Message = ({ msg, user1, id, msgsid, chat ,text,setText}) => {
         // Update the message document to include the reply
         await updateDoc(messageRef, { reply: text, createdAt: Timestamp.fromDate(new Date()) });
 
-        toast("Reply added successfully");
+        toast("Reply added successfully", { autoClose: 300 });
         setText('')
       }
-  }catch (err) {
-        console.log(err.message);
-       }
-      };
+    } catch (err) {
+      console.error("Error replying to the message: ", err.message);
+    }
+  };
 
-      const onDelete = async () => {
-        try {
-          // const confirm = window.confirm(`Do you want to delete this message? ${msg.text} msg id is ${msg.id}`);
-          const confirm = window.confirm(`Do you want to delete this '${msg.text}' message?`);
-          if (confirm) {
-            //  Firestore instance and `id` with the specific document ID
-            const messageRef = doc(
-              db,
-              `messages/${id}/chat`,
-              msg.id // "mFvEvBgskb4lCs2pmUMf"
-            );
-      
-            await deleteDoc(messageRef); // Deletes the document
-            toast("Message deleted successfully",{autoClose: 300});
-          }
-        } catch (err) {
-          console.error("Error deleting message: ", err.message);
-        }
-      };
-      
-      // console.log([msgsid])
-      // {msgsid.map((m) => (
 
-      //     console.log(m)
-      // ))}
+  // console.log([msgsid])
+  // {msgsid.map((m) => (
+
+  //     console.log(m)
+  // ))}
   return (
     <div
       className={`message_wrapper ${msg.from === user1 ? "own" : ""}`}
@@ -118,16 +99,22 @@ const Message = ({ msg, user1, id, msgsid, chat ,text,setText}) => {
 
         <div className="username">{msg.from !== user1 ? chat.name : "You"}:</div>
         {/* { msg.text.startsWith("http") ? (<a className="msg-link" href={ msg.text } target="_blank">[ link... ]</a>): msg.text } */}
-        {msg.text && 
-  (msg.text.includes("http") && /\.(com|in|net|org|edu|gov|io|co|uk|app)|(\/)$/.test(msg.text)) ? (
-    <a className="msg-link" href={msg.text} target="_blank">
-     {msg.text}
-    </a>
-  ) : (
-    <span className="msg-text"> 
-    { msg.text }
-    </span> 
-  )}
+        {msg.text &&
+          (msg.text.includes("http") && /\.(com|in|net|org|edu|gov|io|co|uk|app)|(\/)$/.test(msg.text)) ? (
+          <a className="msg-link" href={msg.text} target="_blank">
+            {msg.text}
+          </a>
+        ) : (
+          <>
+
+            {/* {msg.text} */}
+            <span  className={msg.reply? 'msg':null} >{msg.text} </span> 
+
+
+            {msg.reply ? <span  className={msg.reply? 'replay':'null'} >{msg.reply} </span> : null}
+          </>
+
+        )}
 
         <br />
         <small>
