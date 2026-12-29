@@ -54,7 +54,7 @@ const Message = ({ msg, user1 , id, msgsid ,chat}) => {
             );
       
             await deleteDoc(messageRef); // Deletes the document
-            toast("Message deleted successfully");
+            toast("Message deleted successfully",{autoClose: 300});
           }
         } catch (err) {
           console.error("Error deleting message: ", err.message);
@@ -83,7 +83,9 @@ const Message = ({ msg, user1 , id, msgsid ,chat}) => {
      {msg.text}
     </a>
   ) : (
-    msg.text
+    <span className="msg-text"> 
+    { msg.text }
+    </span> 
   )}
 
         <br />

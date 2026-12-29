@@ -326,8 +326,6 @@ color: black;
   max-width: 50%;
   text-align: left;
   /* border-radius: 0px 15px 20px 15px; */
-  
-  
 }
 .message_wrapper small {
   display: inline-block;
@@ -351,6 +349,7 @@ color: black;
   background: rgb(122, 120, 120);
   /* background-color: blue; */
   border-radius: 0px 15px 20px 15px; 
+   /* background-color: red; */
   
 }
 .message_wrapper .username{
@@ -563,6 +562,41 @@ color: black;
     font-size: 18px;
     letter-spacing: 1px;
   }
+
+  .message_wrapper small {
+  margin-top: 8px;
+  font-size: 10px;
+  margin-bottom: 1px;
+}
+
+.message_wrapper  .msg-text{
+  margin: 0px;
+  padding: 0px;
+  /* background-color: blue; */
+  font-size: 14px;
+  
+}
+
+  .me {
+  background: rgb(79, 148, 81);
+  color: white;
+  /* background-color: red; */
+  border-radius: 15px 1px 15px 20px; 
+  border: none;
+  margin-right: 10px;
+  border: 1px solid rgb(183, 183, 185)
+  
+  
+}
+
+  .friend {
+  background: rgb(122, 120, 120);
+  border-radius: 0% 15px 20px 15px; 
+  margin-left:10px ;
+   border: 1px solid rgb(183, 183, 185)
+  
+}
+
 }
 tr:nth-child(odd){
   background-color: rgb(153, 30, 22);
