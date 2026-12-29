@@ -264,6 +264,7 @@ color: black;
   padding: 10px;
   text-align: center;
   border-bottom: 2px solid var(--color-6);
+  /* background-color: red; */
   
 }
 .messages_user p{
@@ -634,8 +635,12 @@ color: black;
    /* background-color: red */
   
 }
-
+.messages_user .typing {
+  font-size: 12px;
+  
 }
+}
+
 tr:nth-child(odd){
   background-color: rgb(153, 30, 22);
   color: rgb(255, 255, 255);

@@ -268,11 +268,11 @@ const Home = () => {
       </div>
       <div className="messages_container">
 
-
+          {/* user status on nav */}
         {chat ? (
           <>
-            <div className="messages_user">
-              <h3>{chat.name}</h3>
+            <div className= "messages_user ">
+              <h4>{chat.name}</h4>
               {/* {width} */}
               {/* sidebar to hide the users list */}
               <button title="click to expand screen" id="openbar" onClick={slidebar}><i class="fa fa-long-arrow-left" aria-hidden="true"></i>
